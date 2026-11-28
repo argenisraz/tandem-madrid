@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tandem Madrid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tandem Madrid</h1>
+    <p id="message">Connecting to the API…</p>
+    <p class="version">API version: <span id="version">?</span></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Create your profile</h2>
+      <form id="profile-form">
+        <label>Name <input name="name" required maxlength="60"></label>
+        <label>Country <input name="country" required maxlength="60" placeholder="e.g. Venezuela"></label>
+        <label>I can teach <input name="offers" required maxlength="30" placeholder="e.g. spanish"></label>
+        <label>I want to practise <input name="wants" required maxlength="30" placeholder="e.g. english"></label>
+        <label>About me <textarea name="about" maxlength="280" rows="2" placeholder="Optional"></textarea></label>
+        <button type="submit">Join</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Students in Madrid</h2>
+      <p class="hint">Pick a profile to see its tandem matches.</p>
+      <ul id="profiles"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Matches</h2>
+      <p id="matches-for" class="hint">No profile selected.</p>
+      <ul id="matches"></ul>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

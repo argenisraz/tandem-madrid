@@ -1,0 +1,14 @@
+# Secrets and local config: never committed
+.env
+*.tfvars
+!*.tfvars.example
+
+# Terraform state contains secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
