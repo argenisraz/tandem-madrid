@@ -50,4 +50,4 @@ jobs:
             --name "${{ vars.CONTAINER_APP_NAME }}" \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
             --image "docker.io/${{ env.IMAGE }}:${{ github.sha }}" \
-            --set-env-vars APP_VERSION=${{ github.sha }}
+            --set-env-vars APP_VERSION=${{ github.sha }} DB_URL=secretref:db-url
