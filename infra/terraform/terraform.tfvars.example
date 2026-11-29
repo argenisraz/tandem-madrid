@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (never committed) and fill in.
+subscription_id = "00000000-0000-0000-0000-000000000000" # az account show --query id -o tsv
+api_image       = "<dockerhub-user>/tandem-api:1.0"
+app_version     = "1.0"
+# Optional, enables the GitHub Actions identity. IDs from https://api.github.com/repos/<user>/<repo> (owner.id and id)
+github_repo = "<user>@<user-id>/<repo>@<repo-id>"

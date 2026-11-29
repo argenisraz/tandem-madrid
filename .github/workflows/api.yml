@@ -1,0 +1,53 @@
+# CI/CD for the API: every push to main that touches api/ builds the image, tags it with the commit,
+# pushes it to Docker Hub and rolls it out to the Container App. Pull requests only build.
+name: api
+
+on:
+  push:
+    branches: [main]
+    paths: ["api/**"]
+  pull_request:
+    paths: ["api/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets the job ask GitHub for an OIDC token to log in to Azure without a password
+
+env:
+  IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/tandem-api
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./api
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Roll out the new image
+        run: |
+          az containerapp update \
+            --name "${{ vars.CONTAINER_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --image "docker.io/${{ env.IMAGE }}:${{ github.sha }}" \
+            --set-env-vars APP_VERSION=${{ github.sha }}
