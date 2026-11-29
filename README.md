@@ -66,7 +66,7 @@ default location is `spaincentral`.
 `.github/workflows/api.yml`: on every push to `main` that touches `api/`, builds the image, tags it with the commit
 SHA, pushes it to Docker Hub and updates the Container App. It logs in to Azure with OIDC (a user-assigned identity
 with a federated credential for this repo's `main` branch, created by Terraform), so no Azure password is stored.
-Pull requests only build. Repo settings needed: secret `DOCKERHUB_TOKEN`; variables `DOCKERHUB_USERNAME`,
+Pull requests only build. Repo settings needed: secret `DOCKERHUB_SECRET`; variables `DOCKERHUB_USERNAME`,
 `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `CONTAINER_APP_NAME`.
 
 ## Good practices applied

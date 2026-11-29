@@ -27,7 +27,7 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ secrets.DOCKERHUB_SECRET }}
       - uses: docker/build-push-action@v6
         with:
           context: ./api
